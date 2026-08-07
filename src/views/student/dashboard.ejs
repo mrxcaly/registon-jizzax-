@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> — Registon Jizzax</title>
+  <link rel="icon" href="/img/logo.jpg" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="dash">
+    <%- include('../partials/sidebar', { active: 'dashboard' }) %>
+
+    <main class="dash-main">
+      <div class="dash-header">
+        <div>
+          <h1>Xush kelibsiz, <%= currentUser.firstName %>!</h1>
+          <p>Bu yerda arizalaringiz holatini kuzatib borishingiz mumkin.</p>
+        </div>
+        <a href="/student/ariza" class="btn btn-primary">📝 Yangi ariza yuborish</a>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <b><%= total %></b>
+          <span>Jami arizalar</span>
+        </div>
+        <div class="stat-card" style="border-color:#b8860b;">
+          <b><%= pending %></b>
+          <span>Kutilmoqda</span>
+        </div>
+        <div class="stat-card" style="border-color:#1e8e5a;">
+          <b><%= arrived %></b>
+          <span>Qabul qilingan</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Keyingi qadam</h2>
+        <p style="color:var(--gray);">Support teacherlarimizdan biriga ariza yuborib, darajangizni bildiring — sizni kutib olamiz va qabul jarayoni haqida "Mening arizalarim" bo'limida xabardor bo'lasiz.</p>
+        <a href="/student/ariza" class="btn btn-ghost">Ariza yuborish sahifasiga o'tish →</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

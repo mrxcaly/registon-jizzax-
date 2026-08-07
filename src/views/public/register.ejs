@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> — Registon Jizzax</title>
+  <link rel="icon" href="/img/logo.jpg" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <%- include('../partials/header', { active: '' }) %>
+
+  <div class="section" style="padding-top:48px;">
+    <div class="container">
+      <div class="form-card form-wide">
+        <h2 style="text-align:center;">O'quvchi sifatida ro'yxatdan o'ting</h2>
+        <p style="text-align:center; color:var(--gray); margin-bottom:24px;">Ro'yxatdan o'tib, support teacherlarimizga ariza yuborishingiz mumkin</p>
+
+        <% if (error) { %>
+          <div class="alert alert-error"><%= error %></div>
+        <% } %>
+
+        <form method="POST" action="/register" id="register-form">
+          <div class="row-2">
+            <div class="field">
+              <label for="firstName">Ism</label>
+              <input type="text" id="firstName" name="firstName" value="<%= form.firstName || '' %>" required />
+            </div>
+            <div class="field">
+              <label for="lastName">Familiya</label>
+              <input type="text" id="lastName" name="lastName" value="<%= form.lastName || '' %>" required />
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="phone">Telefon raqam</label>
+              <input type="text" id="phone" name="phone" placeholder="+998 90 123 45 67" value="<%= form.phone || '' %>" required />
+            </div>
+            <div class="field">
+              <label for="username">Login</label>
+              <input type="text" id="username" name="username" value="<%= form.username || '' %>" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="password">Parol</label>
+            <input type="password" id="password" name="password" required />
+          </div>
+
+          <div class="field">
+            <label for="level">Ingliz tili darajangiz</label>
+            <select id="level" name="level" onchange="document.getElementById('customLevelField').style.display = this.value === 'boshqa' ? 'block' : 'none'">
+              <% levels.forEach(function(lvl) { %>
+                <option value="<%= lvl %>" <%= form.level === lvl ? 'selected' : '' %>><%= lvl %></option>
+              <% }) %>
+              <option value="boshqa" <%= form.level === 'boshqa' ? 'selected' : '' %>>Bilmayman / boshqa (o'zim yozaman)</option>
+            </select>
+          </div>
+
+          <div class="field" id="customLevelField" style="display:none;">
+            <label for="customLevel">Darajangizni yozing</label>
+            <input type="text" id="customLevel" name="customLevel" value="<%= form.customLevel || '' %>" />
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Ro'yxatdan o'tish</button>
+        </form>
+
+        <p class="form-footer-link">Hisobingiz bormi? <a href="/login">Kirish</a></p>
+      </div>
+    </div>
+  </div>
+
+  <%- include('../partials/footer') %>
+</body>
+</html>

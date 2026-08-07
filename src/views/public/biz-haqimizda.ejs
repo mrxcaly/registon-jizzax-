@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> — Registon Jizzax filiali</title>
+  <link rel="icon" href="/img/logo.jpg" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <%- include('../partials/header', { active: 'about' }) %>
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Biz haqimizda</span>
+      <h1><%= content.title %></h1>
+      <p><%= content.body %></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="icon">🎯</div>
+          <h3>Missiyamiz</h3>
+          <p><%= content.mission %></p>
+        </div>
+        <div class="card">
+          <div class="icon">🚀</div>
+          <h3>Maqsadimiz</h3>
+          <p><%= content.vision %></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container" style="text-align:center;">
+      <h2>Jamoamizga qo'shiling</h2>
+      <p style="color:var(--gray); max-width:520px; margin:0 auto 24px;">Bugun ro'yxatdan o'ting va Registon Jizzax filiali bilan bilim safarini boshlang.</p>
+      <a href="/register" class="btn btn-primary">Ro'yxatdan o'tish</a>
+    </div>
+  </section>
+
+  <%- include('../partials/footer') %>
+</body>
+</html>

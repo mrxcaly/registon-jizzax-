@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> — Registon Jizzax</title>
+  <link rel="icon" href="/img/logo.jpg" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="dash">
+    <%- include('../partials/sidebar', { active: 'profil' }) %>
+
+    <main class="dash-main">
+      <div class="dash-header">
+        <div>
+          <h1>Profil</h1>
+          <p>Shaxsiy ma'lumotlaringiz.</p>
+        </div>
+      </div>
+
+      <div class="panel" style="max-width:480px;">
+        <div class="field">
+          <label>Ism Familiya</label>
+          <input type="text" value="<%= me.firstName %> <%= me.lastName %>" disabled />
+        </div>
+        <div class="field">
+          <label>Login</label>
+          <input type="text" value="<%= me.username %>" disabled />
+        </div>
+        <div class="field">
+          <label>Telefon</label>
+          <input type="text" value="<%= me.phone %>" disabled />
+        </div>
+        <div class="field">
+          <label>Daraja</label>
+          <input type="text" value="<%= me.level %>" disabled />
+        </div>
+        <p class="hint">Ma'lumotlarni o'zgartirish uchun support teacherga murojaat qiling.</p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

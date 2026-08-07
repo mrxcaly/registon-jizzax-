@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> — Registon Jizzax</title>
+  <link rel="icon" href="/img/logo.jpg" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="dash">
+    <%- include('../partials/sidebar', { active: 'dashboard' }) %>
+
+    <main class="dash-main">
+      <div class="dash-header">
+        <div>
+          <h1>Statistika</h1>
+          <p>Support teacherlar faoliyati va umumiy ko'rsatkichlar.</p>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <b id="stat-today"><%= totalToday %></b>
+          <span>Bugun qabul qilingan</span>
+        </div>
+        <div class="stat-card" style="border-color:#b8860b;">
+          <b><%= totalPending %></b>
+          <span>Kutilayotgan arizalar</span>
+        </div>
+        <div class="stat-card" style="border-color:#1e8e5a;">
+          <b><%= totalArrivedAllTime %></b>
+          <span>Jami qabul (barcha vaqt)</span>
+        </div>
+        <div class="stat-card">
+          <b><%= totalStudents %></b>
+          <span>Ro'yxatdan o'tgan o'quvchilar</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Support teacherlar bo'yicha so'nggi 7 kun</h2>
+        <div class="chart-wrap">
+          <canvas id="teachersChart"></canvas>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Bugungi taqsimot</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Support teacher</th>
+              <th>Bugun qabul qilingan o'quvchilar</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% todayCountByTeacher.forEach(function(row) { %>
+              <tr>
+                <td><%= row.teacher.firstName %> <%= row.teacher.lastName %></td>
+                <td><span class="badge badge-arrived"><%= row.count %></span></td>
+              </tr>
+            <% }) %>
+            <% if (todayCountByTeacher.length === 0) { %>
+              <tr><td colspan="2">Hali support teacher qo'shilmagan.</td></tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    window.REGISTON_USER = { role: 'admin' };
+    window.onRequestArrived = function () {
+      const el = document.getElementById('stat-today');
+      el.textContent = Number(el.textContent) + 1;
+    };
+  </script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/socket-client.js"></script>
+  <script src="/vendor/chartjs/chart.umd.min.js"></script>
+  <script>
+    const ctx = document.getElementById('teachersChart');
+    const palette = ['#e8541e', '#1c1a17', '#1e8e5a', '#b8860b', '#6b6660'];
+    const labels = <%- JSON.stringify(chartLabels) %>;
+    const datasets = <%- JSON.stringify(chartDatasets) %>.map(function (ds, i) {
+      return {
+        label: ds.label,
+        data: ds.data,
+        borderColor: palette[i % palette.length],
+        backgroundColor: palette[i % palette.length],
+        tension: 0.35,
+        fill: false,
+      };
+    });
+
+    new Chart(ctx, {
+      type: 'line',
+      data: { labels: labels, datasets: datasets },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: { y: { beginAtZero: true, ticks: { precision: 0 } } },
+      },
+    });
+  </script>
+</body>
+</html>

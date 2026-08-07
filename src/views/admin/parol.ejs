@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> — Registon Jizzax</title>
+  <link rel="icon" href="/img/logo.jpg" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="dash">
+    <%- include('../partials/sidebar', { active: 'parol' }) %>
+
+    <main class="dash-main">
+      <div class="dash-header">
+        <div>
+          <h1>Parolni o'zgartirish</h1>
+          <p>Admin hisobingiz uchun yangi parol o'rnating.</p>
+        </div>
+      </div>
+
+      <div class="panel" style="max-width:460px;">
+        <% if (success) { %>
+          <div class="toast-note">Parol muvaffaqiyatli yangilandi!</div>
+        <% } %>
+        <% if (error) { %>
+          <div class="alert alert-error"><%= error %></div>
+        <% } %>
+
+        <form method="POST" action="/admin/parol">
+          <div class="field">
+            <label for="currentPassword">Joriy parol</label>
+            <input type="password" id="currentPassword" name="currentPassword" required />
+          </div>
+          <div class="field">
+            <label for="newPassword">Yangi parol</label>
+            <input type="password" id="newPassword" name="newPassword" required />
+          </div>
+          <div class="field">
+            <label for="confirmPassword">Yangi parolni tasdiqlang</label>
+            <input type="password" id="confirmPassword" name="confirmPassword" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Yangilash</button>
+        </form>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "name": "registon-jizzax",
+  "version": "1.0.0",
+  "description": "Registon Jizzax filiali uchun mijoz, support va admin platformasi",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "seed": "node src/db/seed.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "chart.js": "^4.4.4",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "socket.io": "^4.7.5",
+    "three": "^0.169.0"
+  }
+}

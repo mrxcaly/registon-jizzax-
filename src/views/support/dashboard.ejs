@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> — Registon Jizzax</title>
+  <link rel="icon" href="/img/logo.jpg" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="dash">
+    <%- include('../partials/sidebar', { active: 'dashboard' }) %>
+
+    <main class="dash-main">
+      <div class="dash-header">
+        <div>
+          <h1>Kiruvchi arizalar</h1>
+          <p>O'quvchi arizalar yuborganda bu yerda avtomatik paydo bo'ladi.</p>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <b id="pending-count"><%= totalPending %></b>
+          <span>Kutilayotgan arizalar</span>
+        </div>
+        <div class="stat-card" style="border-color:#1e8e5a;">
+          <b><%= arrivedToday %></b>
+          <span>Bugun qabul qilingan</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Navbatdagi o'quvchilar</h2>
+        <div id="pending-list">
+          <% if (pending.length === 0) { %>
+            <div class="empty-state" id="empty-state">
+              <p>Hozircha kutilayotgan ariza yo'q.</p>
+            </div>
+          <% } else { %>
+            <% pending.forEach(function(r) { %>
+              <div class="request-row" data-id="<%= r.id %>">
+                <div class="who">
+                  <b><%= r.studentName %></b>
+                  <span><%= r.level %> &middot; <%= new Date(r.createdAt).toLocaleString('uz-UZ') %></span>
+                  <% if (r.message) { %><span>💬 <%= r.message %></span><% } %>
+                </div>
+                <form method="POST" action="/support/arizalar/<%= r.id %>/keldi">
+                  <button type="submit" class="btn btn-primary btn-sm">✅ Keldi deb belgilash</button>
+                </form>
+              </div>
+            <% }) %>
+          <% } %>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    window.REGISTON_USER = { role: 'support', id: <%= currentUser.id %> };
+
+    window.onNewRequest = function (data) {
+      const emptyState = document.getElementById('empty-state');
+      if (emptyState) emptyState.remove();
+
+      const list = document.getElementById('pending-list');
+      const row = document.createElement('div');
+      row.className = 'request-row is-new';
+      row.dataset.id = data.id;
+      row.innerHTML =
+        '<div class="who">' +
+          '<b></b>' +
+          '<span></span>' +
+        '</div>' +
+        '<form method="POST" action="/support/arizalar/' + data.id + '/keldi">' +
+          '<button type="submit" class="btn btn-primary btn-sm">✅ Keldi deb belgilash</button>' +
+        '</form>';
+      row.querySelector('.who b').textContent = data.studentName;
+      row.querySelector('.who span').textContent = data.level + ' · ' + new Date(data.createdAt).toLocaleString('uz-UZ');
+      list.prepend(row);
+
+      const countEl = document.getElementById('pending-count');
+      countEl.textContent = Number(countEl.textContent) + 1;
+    };
+  </script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/socket-client.js"></script>
+</body>
+</html>

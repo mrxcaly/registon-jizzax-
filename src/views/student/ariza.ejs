@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> — Registon Jizzax</title>
+  <link rel="icon" href="/img/logo.jpg" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="dash">
+    <%- include('../partials/sidebar', { active: 'ariza' }) %>
+
+    <main class="dash-main">
+      <div class="dash-header">
+        <div>
+          <h1>Ariza yuborish</h1>
+          <p>Support teacherlardan birini tanlang va darajangizni bildiring.</p>
+        </div>
+      </div>
+
+      <div class="panel" style="max-width:640px;">
+        <% if (typeof sent !== 'undefined' && sent) { %>
+          <div class="toast-note">Arizangiz muvaffaqiyatli yuborildi! Tanlangan support teacher tez orada siz bilan bog'lanadi.</div>
+        <% } %>
+        <% if (typeof error !== 'undefined' && error) { %>
+          <div class="alert alert-error"><%= error %></div>
+        <% } %>
+
+        <form method="POST" action="/student/ariza">
+          <div class="field">
+            <label for="supportId">Support teacher</label>
+            <select id="supportId" name="supportId" required>
+              <option value="">— Tanlang —</option>
+              <% teachers.forEach(function(t) { %>
+                <option value="<%= t.id %>"><%= t.firstName %> <%= t.lastName %></option>
+              <% }) %>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="level">Darajangiz</label>
+            <select id="level" name="level" onchange="document.getElementById('customLevelField').style.display = this.value === 'boshqa' ? 'block' : 'none'">
+              <% levels.forEach(function(lvl) { %>
+                <option value="<%= lvl %>"><%= lvl %></option>
+              <% }) %>
+              <option value="boshqa">Bilmayman / boshqa (o'zim yozaman)</option>
+            </select>
+            <p class="hint">Darajangizni ro'yxatdan tanlashingiz yoki o'zingiz yozishingiz mumkin.</p>
+          </div>
+
+          <div class="field" id="customLevelField" style="display:none;">
+            <label for="customLevel">Darajangizni yozing</label>
+            <input type="text" id="customLevel" name="customLevel" />
+          </div>
+
+          <div class="field">
+            <label for="message">Xabar (ixtiyoriy)</label>
+            <textarea id="message" name="message" rows="4" placeholder="Masalan: bugun soat 15:00 da kelmoqchiman..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Ariza yuborish</button>
+        </form>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

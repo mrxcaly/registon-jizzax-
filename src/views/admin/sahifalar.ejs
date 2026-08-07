@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> — Registon Jizzax</title>
+  <link rel="icon" href="/img/logo.jpg" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="dash">
+    <%- include('../partials/sidebar', { active: 'sahifalar' }) %>
+
+    <main class="dash-main">
+      <div class="dash-header">
+        <div>
+          <h1>Sahifalarni tahrirlash</h1>
+          <p>Mijozlar ko'radigan (public) sahifalar matnini shu yerdan boshqaring.</p>
+        </div>
+      </div>
+
+      <% if (saved) { %>
+        <div class="toast-note">Saqlandi!</div>
+      <% } %>
+
+      <div class="panel">
+        <h2>Bosh sahifa</h2>
+        <form method="POST" action="/admin/sahifalar/matn" class="field">
+          <input type="hidden" name="pageKey" value="home" />
+          <input type="hidden" name="sectionKey" value="hero_title" />
+          <label>Katta sarlavha (hero_title)</label>
+          <input type="text" name="body" value="<%= home.hero_title %>" />
+          <button type="submit" class="btn btn-ghost btn-sm" style="margin-top:8px;">Saqlash</button>
+        </form>
+        <form method="POST" action="/admin/sahifalar/matn" class="field">
+          <input type="hidden" name="pageKey" value="home" />
+          <input type="hidden" name="sectionKey" value="hero_subtitle" />
+          <label>Tavsif matni (hero_subtitle)</label>
+          <textarea name="body" rows="3"><%= home.hero_subtitle %></textarea>
+          <button type="submit" class="btn btn-ghost btn-sm" style="margin-top:8px;">Saqlash</button>
+        </form>
+        <form method="POST" action="/admin/sahifalar/matn" class="field">
+          <input type="hidden" name="pageKey" value="home" />
+          <input type="hidden" name="sectionKey" value="hero_cta" />
+          <label>Tugma matni (hero_cta)</label>
+          <input type="text" name="body" value="<%= home.hero_cta %>" />
+          <button type="submit" class="btn btn-ghost btn-sm" style="margin-top:8px;">Saqlash</button>
+        </form>
+        <form method="POST" action="/admin/sahifalar/matn" class="field" style="margin-bottom:0;">
+          <input type="hidden" name="pageKey" value="home" />
+          <input type="hidden" name="sectionKey" value="about_snippet" />
+          <label>Qisqa tanishtiruv (about_snippet)</label>
+          <textarea name="body" rows="3"><%= home.about_snippet %></textarea>
+          <button type="submit" class="btn btn-ghost btn-sm" style="margin-top:8px;">Saqlash</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h2>Biz haqimizda</h2>
+        <form method="POST" action="/admin/sahifalar/matn" class="field">
+          <input type="hidden" name="pageKey" value="about" />
+          <input type="hidden" name="sectionKey" value="title" />
+          <label>Sarlavha</label>
+          <input type="text" name="body" value="<%= about.title %>" />
+          <button type="submit" class="btn btn-ghost btn-sm" style="margin-top:8px;">Saqlash</button>
+        </form>
+        <form method="POST" action="/admin/sahifalar/matn" class="field">
+          <input type="hidden" name="pageKey" value="about" />
+          <input type="hidden" name="sectionKey" value="body" />
+          <label>Asosiy matn</label>
+          <textarea name="body" rows="3"><%= about.body %></textarea>
+          <button type="submit" class="btn btn-ghost btn-sm" style="margin-top:8px;">Saqlash</button>
+        </form>
+        <form method="POST" action="/admin/sahifalar/matn" class="field">
+          <input type="hidden" name="pageKey" value="about" />
+          <input type="hidden" name="sectionKey" value="mission" />
+          <label>Missiya</label>
+          <textarea name="body" rows="2"><%= about.mission %></textarea>
+          <button type="submit" class="btn btn-ghost btn-sm" style="margin-top:8px;">Saqlash</button>
+        </form>
+        <form method="POST" action="/admin/sahifalar/matn" class="field" style="margin-bottom:0;">
+          <input type="hidden" name="pageKey" value="about" />
+          <input type="hidden" name="sectionKey" value="vision" />
+          <label>Maqsad</label>
+          <textarea name="body" rows="2"><%= about.vision %></textarea>
+          <button type="submit" class="btn btn-ghost btn-sm" style="margin-top:8px;">Saqlash</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h2>Aloqa ma'lumotlari</h2>
+        <div class="row-2">
+          <form method="POST" action="/admin/sahifalar/matn" class="field">
+            <input type="hidden" name="pageKey" value="contact" />
+            <input type="hidden" name="sectionKey" value="address" />
+            <label>Manzil</label>
+            <input type="text" name="body" value="<%= contact.address %>" />
+            <button type="submit" class="btn btn-ghost btn-sm" style="margin-top:8px;">Saqlash</button>
+          </form>
+          <form method="POST" action="/admin/sahifalar/matn" class="field">
+            <input type="hidden" name="pageKey" value="contact" />
+            <input type="hidden" name="sectionKey" value="phone" />
+            <label>Telefon</label>
+            <input type="text" name="body" value="<%= contact.phone %>" />
+            <button type="submit" class="btn btn-ghost btn-sm" style="margin-top:8px;">Saqlash</button>
+          </form>
+          <form method="POST" action="/admin/sahifalar/matn" class="field">
+            <input type="hidden" name="pageKey" value="contact" />
+            <input type="hidden" name="sectionKey" value="email" />
+            <label>Email</label>
+            <input type="text" name="body" value="<%= contact.email %>" />
+            <button type="submit" class="btn btn-ghost btn-sm" style="margin-top:8px;">Saqlash</button>
+          </form>
+          <form method="POST" action="/admin/sahifalar/matn" class="field">
+            <input type="hidden" name="pageKey" value="contact" />
+            <input type="hidden" name="sectionKey" value="work_hours" />
+            <label>Ish vaqti</label>
+            <input type="text" name="body" value="<%= contact.work_hours %>" />
+            <button type="submit" class="btn btn-ghost btn-sm" style="margin-top:8px;">Saqlash</button>
+          </form>
+        </div>
+        <form method="POST" action="/admin/sahifalar/matn" class="field" style="margin-bottom:0; margin-top:14px;">
+          <input type="hidden" name="pageKey" value="footer" />
+          <input type="hidden" name="sectionKey" value="text" />
+          <label>Footer matni</label>
+          <input type="text" name="body" value="<%= footer.text %>" />
+          <button type="submit" class="btn btn-ghost btn-sm" style="margin-top:8px;">Saqlash</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h2>Kurslar</h2>
+        <table>
+          <thead>
+            <tr><th>Nomi</th><th>Daraja</th><th>Davomiyligi</th><th></th></tr>
+          </thead>
+          <tbody>
+            <% courses.forEach(function(c) { %>
+              <tr>
+                <td><%= c.title %></td>
+                <td><%= c.level %></td>
+                <td><%= c.duration %></td>
+                <td>
+                  <form method="POST" action="/admin/sahifalar/kurslar/<%= c.id %>/delete" onsubmit="return confirm('O\'chirilsinmi?');">
+                    <button type="submit" class="btn btn-danger btn-sm">O'chirish</button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+
+        <h2 style="margin-top:24px;">Yangi kurs qo'shish</h2>
+        <form method="POST" action="/admin/sahifalar/kurslar">
+          <div class="row-2">
+            <div class="field">
+              <label>Kurs nomi</label>
+              <input type="text" name="title" required />
+            </div>
+            <div class="field">
+              <label>Daraja</label>
+              <input type="text" name="level" placeholder="Masalan: Beginner" />
+            </div>
+          </div>
+          <div class="field">
+            <label>Davomiyligi</label>
+            <input type="text" name="duration" placeholder="Masalan: 6 oy" />
+          </div>
+          <div class="field">
+            <label>Tavsif</label>
+            <textarea name="description" rows="2" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Kurs qo'shish</button>
+        </form>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

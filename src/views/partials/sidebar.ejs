@@ -1,0 +1,42 @@
+<aside class="sidebar">
+  <a href="/" class="brand" style="color:#fff; margin-bottom:20px; display:flex;">
+    <img src="/img/logo.jpg" alt="Registon logo" />
+    <span>REGISTON<span class="sub" style="color:rgba(255,255,255,0.55);">JIZZAX FILIALI</span></span>
+  </a>
+
+  <div class="user-box">
+    <b><%= currentUser.firstName %> <%= currentUser.lastName %></b>
+    <span>
+      <% if (currentUser.role === 'admin') { %>Administrator<% } %>
+      <% if (currentUser.role === 'support') { %>Support teacher<% } %>
+      <% if (currentUser.role === 'student') { %>O'quvchi<% } %>
+    </span>
+  </div>
+
+  <nav>
+    <% if (currentUser.role === 'student') { %>
+      <a href="/student/dashboard" class="<%= active === 'dashboard' ? 'active' : '' %>">🏠 Bosh sahifa</a>
+      <a href="/student/ariza" class="<%= active === 'ariza' ? 'active' : '' %>">📝 Ariza yuborish</a>
+      <a href="/student/arizalarim" class="<%= active === 'arizalarim' ? 'active' : '' %>">📋 Mening arizalarim</a>
+      <a href="/student/profil" class="<%= active === 'profil' ? 'active' : '' %>">👤 Profil</a>
+    <% } %>
+
+    <% if (currentUser.role === 'support') { %>
+      <a href="/support/dashboard" class="<%= active === 'dashboard' ? 'active' : '' %>">📥 Kiruvchi arizalar</a>
+      <a href="/support/tarix" class="<%= active === 'tarix' ? 'active' : '' %>">🕘 Qabul tarixi</a>
+    <% } %>
+
+    <% if (currentUser.role === 'admin') { %>
+      <a href="/admin/dashboard" class="<%= active === 'dashboard' ? 'active' : '' %>">📊 Statistika</a>
+      <a href="/admin/teacherlar" class="<%= active === 'teacherlar' ? 'active' : '' %>">👩‍🏫 Support teacherlar</a>
+      <a href="/admin/arizalar" class="<%= active === 'arizalar' ? 'active' : '' %>">📋 Barcha arizalar</a>
+      <a href="/admin/sahifalar" class="<%= active === 'sahifalar' ? 'active' : '' %>">🖋️ Sahifalarni tahrirlash</a>
+      <a href="/admin/parol" class="<%= active === 'parol' ? 'active' : '' %>">🔑 Parolni o'zgartirish</a>
+    <% } %>
+  </nav>
+
+  <div class="logout">
+    <a href="/" style="color:rgba(255,255,255,0.6);">🌐 Saytga qaytish</a>
+    <a href="/logout" style="color:rgba(255,255,255,0.6);">🚪 Chiqish</a>
+  </div>
+</aside>

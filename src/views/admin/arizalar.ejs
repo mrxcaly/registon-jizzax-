@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> — Registon Jizzax</title>
+  <link rel="icon" href="/img/logo.jpg" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="dash">
+    <%- include('../partials/sidebar', { active: 'arizalar' }) %>
+
+    <main class="dash-main">
+      <div class="dash-header">
+        <div>
+          <h1>Barcha arizalar</h1>
+          <p>Tizimdagi barcha o'quvchi arizalari.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <% if (requestsList.length === 0) { %>
+          <div class="empty-state"><p>Hali ariza yo'q.</p></div>
+        <% } else { %>
+          <table>
+            <thead>
+              <tr>
+                <th>O'quvchi</th>
+                <th>Support teacher</th>
+                <th>Daraja</th>
+                <th>Sana</th>
+                <th>Holat</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% requestsList.forEach(function(r) { %>
+                <tr>
+                  <td><%= r.studentName %></td>
+                  <td><%= r.teacher ? (r.teacher.firstName + ' ' + r.teacher.lastName) : '—' %></td>
+                  <td><%= r.level %></td>
+                  <td><%= new Date(r.createdAt).toLocaleString('uz-UZ') %></td>
+                  <td>
+                    <% if (r.status === 'arrived') { %>
+                      <span class="badge badge-arrived">Qabul qilindi</span>
+                    <% } else { %>
+                      <span class="badge badge-pending">Kutilmoqda</span>
+                    <% } %>
+                  </td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        <% } %>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

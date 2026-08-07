@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> — Registon Jizzax</title>
+  <link rel="icon" href="/img/logo.jpg" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <%- include('../partials/header', { active: '' }) %>
+
+  <div class="section" style="padding-top:48px;">
+    <div class="container">
+      <div class="form-card">
+        <h2 style="text-align:center;">Xush kelibsiz</h2>
+        <p style="text-align:center; color:var(--gray); margin-bottom:24px;">Kabinetingizga kirish uchun login va parolingizni kiriting</p>
+
+        <% if (error) { %>
+          <div class="alert alert-error"><%= error %></div>
+        <% } %>
+
+        <form method="POST" action="/login">
+          <div class="field">
+            <label for="username">Login</label>
+            <input type="text" id="username" name="username" required autofocus />
+          </div>
+          <div class="field">
+            <label for="password">Parol</label>
+            <input type="password" id="password" name="password" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Kirish</button>
+        </form>
+
+        <p class="form-footer-link">Hisobingiz yo'qmi? <a href="/register">Ro'yxatdan o'ting</a></p>
+      </div>
+    </div>
+  </div>
+
+  <%- include('../partials/footer') %>
+</body>
+</html>

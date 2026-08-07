@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> — Registon Jizzax filiali</title>
+  <link rel="icon" href="/img/logo.jpg" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <%- include('../partials/header', { active: 'kurslar' }) %>
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Kurslar</span>
+      <h1>Sizga mos yo'nalishni tanlang</h1>
+      <p>Har bir daraja va yosh guruhi uchun maxsus dasturlar ishlab chiqilgan.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-3">
+        <% courses.forEach(function(course) { %>
+          <div class="card course-card">
+            <h3><%= course.title %></h3>
+            <p><%= course.description %></p>
+            <div class="meta">
+              <span class="pill pill-orange"><%= course.level %></span>
+              <span class="pill"><%= course.duration %></span>
+            </div>
+            <a href="/register" class="btn btn-primary btn-sm btn-block" style="margin-top:16px;">Yozilish</a>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <%- include('../partials/footer') %>
+</body>
+</html>

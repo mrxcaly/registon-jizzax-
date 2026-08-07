@@ -1,0 +1,29 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="brand" style="margin-bottom: 12px;">
+          <img src="/img/logo.jpg" alt="Registon logo" />
+          <span style="color:#fff;">REGISTON<span class="sub" style="color:rgba(255,255,255,0.55);">JIZZAX FILIALI</span></span>
+        </div>
+        <p style="max-width: 320px; font-size: 0.9rem;">Jizzax shahridagi zamonaviy ta'lim markazi — ingliz tili va IT yo'nalishlari bo'yicha sifatli bilim.</p>
+      </div>
+      <div>
+        <h4 style="color:#fff;">Sahifalar</h4>
+        <p><a href="/kurslar">Kurslar</a></p>
+        <p><a href="/biz-haqimizda">Biz haqimizda</a></p>
+        <p><a href="/aloqa">Aloqa</a></p>
+        <p><a href="/register">Ro'yxatdan o'tish</a></p>
+      </div>
+      <div>
+        <h4 style="color:#fff;">Bog'lanish</h4>
+        <p><%= siteContact.phone || '' %></p>
+        <p><%= siteContact.address || '' %></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span><%= siteFooterText || "&copy; Registon Jizzax filiali." %></span>
+      <span>Ishlab chiqildi &mdash; Registon Jizzax jamoasi</span>
+    </div>
+  </div>
+</footer>

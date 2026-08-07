@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> — Registon Jizzax</title>
+  <link rel="icon" href="/img/logo.jpg" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="dash">
+    <%- include('../partials/sidebar', { active: 'teacherlar' }) %>
+
+    <main class="dash-main">
+      <div class="dash-header">
+        <div>
+          <h1>Support teacherlar</h1>
+          <p>Xodimlarni qo'shish va boshqarish.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="panel">
+          <h2>Ro'yxat</h2>
+          <% if (teachers.length === 0) { %>
+            <div class="empty-state"><p>Hali support teacher qo'shilmagan.</p></div>
+          <% } else { %>
+            <table>
+              <thead>
+                <tr><th>Ism</th><th>Login</th><th>Telefon</th><th></th></tr>
+              </thead>
+              <tbody>
+                <% teachers.forEach(function(t) { %>
+                  <tr>
+                    <td><%= t.firstName %> <%= t.lastName %></td>
+                    <td><%= t.username %></td>
+                    <td><%= t.phone %></td>
+                    <td>
+                      <form method="POST" action="/admin/teacherlar/<%= t.id %>/delete" onsubmit="return confirm('Rostdan ham o\'chirilsinmi?');">
+                        <button type="submit" class="btn btn-danger btn-sm">O'chirish</button>
+                      </form>
+                    </td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          <% } %>
+        </div>
+
+        <div class="panel">
+          <h2>Yangi support teacher qo'shish</h2>
+          <% if (error) { %>
+            <div class="alert alert-error"><%= error %></div>
+          <% } %>
+          <form method="POST" action="/admin/teacherlar">
+            <div class="row-2">
+              <div class="field">
+                <label for="firstName">Ism</label>
+                <input type="text" id="firstName" name="firstName" required />
+              </div>
+              <div class="field">
+                <label for="lastName">Familiya</label>
+                <input type="text" id="lastName" name="lastName" required />
+              </div>
+            </div>
+            <div class="field">
+              <label for="phone">Telefon</label>
+              <input type="text" id="phone" name="phone" />
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label for="username">Login</label>
+                <input type="text" id="username" name="username" required />
+              </div>
+              <div class="field">
+                <label for="password">Parol</label>
+                <input type="password" id="password" name="password" required />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Qo'shish</button>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

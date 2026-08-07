@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> — Registon Jizzax filiali</title>
+  <link rel="icon" href="/img/logo.jpg" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <%- include('../partials/header', { active: 'home' }) %>
+
+  <section class="hero">
+    <div class="container">
+      <div>
+        <span class="hero-eyebrow">🎓 Registon Jizzax filiali</span>
+        <h1><%= content.hero_title %></h1>
+        <p class="lead"><%= content.hero_subtitle %></p>
+        <div class="hero-cta">
+          <a href="/register" class="btn btn-primary"><%= content.hero_cta %></a>
+          <a href="/kurslar" class="btn btn-outline">Kurslarni ko'rish</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>1200+</b><span>Bitiruvchi</span></div>
+          <div class="stat"><b>18</b><span>Ustozlar</span></div>
+          <div class="stat"><b>7</b><span>Yillik tajriba</span></div>
+        </div>
+      </div>
+      <div class="hero-canvas-wrap" id="hero-canvas-wrap">
+        <canvas id="hero-3d"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Nega Registon</span>
+        <h2>Natijaga yo'naltirilgan ta'lim</h2>
+        <p><%= content.about_snippet %></p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card">
+          <div class="icon">👩‍🏫</div>
+          <h3>Malakali ustozlar</h3>
+          <p>Xalqaro sertifikatlarga ega, tajribali o'qituvchilar jamoasi.</p>
+        </div>
+        <div class="card">
+          <div class="icon">📈</div>
+          <h3>Progress kuzatuvi</h3>
+          <p>Har bir o'quvchining rivojlanishi shaxsiy kabinetda kuzatiladi.</p>
+        </div>
+        <div class="card">
+          <div class="icon">💬</div>
+          <h3>Tezkor qo'llab-quvvatlash</h3>
+          <p>Support teacherlarimiz orqali istalgan savolga tezkor javob oling.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Kurslarimiz</span>
+        <h2>Sizga mos yo'nalishni tanlang</h2>
+      </div>
+      <div class="grid grid-3">
+        <% courses.forEach(function(course) { %>
+          <div class="card course-card">
+            <h3><%= course.title %></h3>
+            <p><%= course.description %></p>
+            <div class="meta">
+              <span class="pill pill-orange"><%= course.level %></span>
+              <span class="pill"><%= course.duration %></span>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+      <div style="text-align:center; margin-top:32px;">
+        <a href="/kurslar" class="btn btn-outline">Barcha kurslarni ko'rish</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="text-align:center;">
+      <h2>Bugunoq birinchi qadamni tashlang</h2>
+      <p style="color:var(--gray); max-width:520px; margin:0 auto 24px;">Ro'yxatdan o'ting va support teacherlarimizdan biriga ariza yuboring — sizga eng qulay vaqtda javob beramiz.</p>
+      <a href="/register" class="btn btn-primary">Hoziroq boshlash</a>
+    </div>
+  </section>
+
+  <%- include('../partials/footer') %>
+  <script type="module" src="/js/three-scene.js"></script>
+</body>
+</html>

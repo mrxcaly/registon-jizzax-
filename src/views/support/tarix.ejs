@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> — Registon Jizzax</title>
+  <link rel="icon" href="/img/logo.jpg" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="dash">
+    <%- include('../partials/sidebar', { active: 'tarix' }) %>
+
+    <main class="dash-main">
+      <div class="dash-header">
+        <div>
+          <h1>Qabul tarixi</h1>
+          <p>Siz tomoningizdan qabul qilingan o'quvchilar ro'yxati.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <% if (history.length === 0) { %>
+          <div class="empty-state"><p>Hozircha qabul qilingan o'quvchi yo'q.</p></div>
+        <% } else { %>
+          <table>
+            <thead>
+              <tr>
+                <th>O'quvchi</th>
+                <th>Daraja</th>
+                <th>Ariza sanasi</th>
+                <th>Qabul qilingan vaqt</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% history.forEach(function(r) { %>
+                <tr>
+                  <td><%= r.studentName %></td>
+                  <td><%= r.level %></td>
+                  <td><%= new Date(r.createdAt).toLocaleString('uz-UZ') %></td>
+                  <td><span class="badge badge-arrived"><%= new Date(r.arrivedAt).toLocaleString('uz-UZ') %></span></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        <% } %>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

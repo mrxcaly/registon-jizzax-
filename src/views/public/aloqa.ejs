@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> — Registon Jizzax filiali</title>
+  <link rel="icon" href="/img/logo.jpg" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <%- include('../partials/header', { active: 'contact' }) %>
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Aloqa</span>
+      <h1>Biz bilan bog'laning</h1>
+      <p>Savollaringiz bo'lsa, quyidagi ma'lumotlar orqali murojaat qiling yoki forma to'ldiring.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-2">
+        <div>
+          <div class="info-grid" style="grid-template-columns: 1fr;">
+            <div class="info-item">
+              <div class="icon">📍</div>
+              <div>
+                <h4>Manzil</h4>
+                <p><%= content.address %></p>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="icon">📞</div>
+              <div>
+                <h4>Telefon</h4>
+                <p><%= content.phone %></p>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="icon">✉️</div>
+              <div>
+                <h4>Email</h4>
+                <p><%= content.email %></p>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="icon">🕒</div>
+              <div>
+                <h4>Ish vaqti</h4>
+                <p><%= content.work_hours %></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <% if (sent) { %>
+            <div class="toast-note">Xabaringiz yuborildi! Tez orada siz bilan bog'lanamiz.</div>
+          <% } %>
+          <form method="POST" action="/aloqa">
+            <div class="field">
+              <label for="name">Ismingiz</label>
+              <input type="text" id="name" name="name" required />
+            </div>
+            <div class="field">
+              <label for="phone">Telefon</label>
+              <input type="text" id="phone" name="phone" required />
+            </div>
+            <div class="field">
+              <label for="message">Xabar</label>
+              <textarea id="message" name="message" rows="4"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Yuborish</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <%- include('../partials/footer') %>
+</body>
+</html>

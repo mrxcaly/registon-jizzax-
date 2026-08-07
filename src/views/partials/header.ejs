@@ -1,0 +1,54 @@
+<header class="site-header">
+  <div class="container">
+    <a href="/" class="brand">
+      <img src="/img/logo.jpg" alt="Registon logo" />
+      <span>
+        REGISTON
+        <span class="sub">JIZZAX FILIALI</span>
+      </span>
+    </a>
+
+    <nav class="nav-links" id="nav-links">
+      <a href="/" class="<%= active === 'home' ? 'active' : '' %>">Bosh sahifa</a>
+      <a href="/kurslar" class="<%= active === 'kurslar' ? 'active' : '' %>">Kurslar</a>
+      <a href="/galereya" class="<%= active === 'galereya' ? 'active' : '' %>">Galereya</a>
+      <a href="/biz-haqimizda" class="<%= active === 'about' ? 'active' : '' %>">Biz haqimizda</a>
+      <a href="/aloqa" class="<%= active === 'contact' ? 'active' : '' %>">Aloqa</a>
+      <div class="nav-actions nav-actions-mobile">
+        <% if (typeof currentUser !== 'undefined' && currentUser) { %>
+          <a href="<%= currentUser.role === 'admin' ? '/admin/dashboard' : currentUser.role === 'support' ? '/support/dashboard' : '/student/dashboard' %>" class="btn btn-outline btn-sm">Kabinetim</a>
+          <a href="/logout" class="btn btn-primary btn-sm">Chiqish</a>
+        <% } else { %>
+          <a href="/login" class="btn btn-outline btn-sm">Kirish</a>
+          <a href="/register" class="btn btn-primary btn-sm">Ro'yxatdan o'tish</a>
+        <% } %>
+      </div>
+    </nav>
+
+    <div class="nav-actions nav-actions-desktop">
+      <% if (typeof currentUser !== 'undefined' && currentUser) { %>
+        <a href="<%= currentUser.role === 'admin' ? '/admin/dashboard' : currentUser.role === 'support' ? '/support/dashboard' : '/student/dashboard' %>" class="btn btn-outline btn-sm">Kabinetim</a>
+        <a href="/logout" class="btn btn-primary btn-sm">Chiqish</a>
+      <% } else { %>
+        <a href="/login" class="btn btn-outline btn-sm">Kirish</a>
+        <a href="/register" class="btn btn-primary btn-sm">Ro'yxatdan o'tish</a>
+      <% } %>
+    </div>
+
+    <button class="hamburger" id="hamburger-btn" aria-label="Menyu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<script>
+  (function () {
+    var btn = document.getElementById('hamburger-btn');
+    var nav = document.getElementById('nav-links');
+    if (btn && nav) {
+      btn.addEventListener('click', function () {
+        nav.classList.toggle('open');
+        btn.classList.toggle('open');
+      });
+    }
+  })();
+</script>
